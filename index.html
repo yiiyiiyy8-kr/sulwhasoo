@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Sulwhasoo</title>
+
+  <!-- 기본 SEO -->
+  <title>Sulwhasoo</title>
+  <meta name="description" content="Sulwhasoo Redesign Site" />
+  <meta name="keywords" content="teamhanbang, Sulwhasoo, Redesign" />
+  <meta name="author" content="teamhanbang1" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href="https://harperppppppp.github.io/sulwhasoo/" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <!-- 파비콘 세트 (/favicon 폴더에 업로드) -->
+  <link rel="icon" href="favicon/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png" />
+  <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon/icon-512.png" />
+  <link rel="manifest" href="favicon/site.webmanifest" />
+
+  <!-- 오픈그래프 (카카오톡/페이스북 등 공유 미리보기) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sulwhasoo" />
+  <meta property="og:title" content="Sulwhasoo" />
+  <meta property="og:description" content="Sulwhasoo Redesign Site" />
+  <meta property="og:url" content="https://harperppppppp.github.io/sulwhasoo/" />
+  <meta property="og:image" content="https://harperppppppp.github.io/sulwhasoo/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- 트위터(X) 카드 -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sulwhasoo" />
+  <meta name="twitter:description" content="Sulwhasoo Redesign Site" />
+  <meta name="twitter:image" content="https://harperppppppp.github.io/sulwhasoo/og-image.png" />
+
+  <!-- 폰트 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="default.css">
+  <link rel="stylesheet" href="components/header/header.css">
+  <link rel="stylesheet" href="components/footer/footer.css">
+  <link rel="stylesheet" href="css/home.css">
+
+  <!-- JavaScript -->
+  <script src="components/header/header.js" defer></script>
+  <script src="components/footer/footer.js" defer></script>
+
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Lenis -->
+  <script src="https://unpkg.com/lenis@1.3.25/dist/lenis.min.js"></script>
+
+  <!-- Common / Home -->
+  <script src="js/common.js" defer></script>
+  <script src="js/home.js" defer></script>
+
+  <!-- Three.js -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <script type="module" src="js/hero_jar.js"></script>
+
+</head>
+<body>
+  <!-- ============================================================
+       HEADER (shared component: components/header)
+       ============================================================ -->
+  <header class="arc_nav" id="arc_nav" data-initial-hidden="true">
+    <svg id="arc_svg" viewBox="0 0 1920 260" preserveAspectRatio="xMidYMid meet" role="banner" aria-label="Sulwhasoo">
+      <defs>
+        <filter id="soft_edge" x="-30%" y="-60%" width="160%" height="240%">
+          <feGaussianBlur stdDeviation="11" />
+        </filter>
+        <linearGradient id="fade_l" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+          <stop offset="85%" stop-color="#FFFFFF" stop-opacity="1" />
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="fade_r" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+          <stop offset="85%" stop-color="#FFFFFF" stop-opacity="1" />
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+
+      <ellipse id="orb" cx="960" cy="-125" rx="367.5" ry="312" fill="var(--orange)" filter="url(#soft_edge)" />
+
+      <ellipse id="hit" class="hit" cx="960" cy="-125" rx="367.5" ry="312" />
+
+      <path id="arc_l" class="arc_line" stroke="url(#fade_l)" />
+      <path id="arc_r" class="arc_line" stroke="url(#fade_r)" />
+
+      <path id="path_l" fill="none" stroke="none" />
+      <path id="path_r" fill="none" stroke="none" />
+
+      <path id="path_l_big" fill="none" stroke="none" />
+      <path id="path_r_big" fill="none" stroke="none" />
+
+      <path id="path_rr" fill="none" stroke="none" />
+      <path id="path_rr_big" fill="none" stroke="none" />
+
+      <path id="path_c" fill="none" stroke="none" />
+      <path id="path_c_big" fill="none" stroke="none" />
+
+      <a href="index.html" aria-label="Sulwhasoo Home" id="link_wordmark">
+        <text class="wordmark" id="wordmark" x="960" y="65" font-size="42" text-anchor="middle">Sulwhasoo</text>
+      </a>
+
+      <a href="pages/product.html" aria-label="PRODUCTS" id="link_l">
+        <text class="label lbl_small label_side" id="label_l" font-size="14">
+          <textPath href="#path_l" startOffset="50%" text-anchor="middle" dominant-baseline="middle">PRODUCTS</textPath>
+        </text>
+        <text class="label lbl_big" id="label_l_big" font-size="23">
+          <textPath href="#path_l_big" startOffset="50%" text-anchor="middle" dominant-baseline="middle">PRODUCTS
+          </textPath>
+        </text>
+      </a>
+
+      <a href="pages/flagship.html" aria-label="FLAGSHIP" id="link_r">
+        <text class="label lbl_small label_side" id="label_r" font-size="14">
+          <textPath href="#path_r" startOffset="50%" text-anchor="middle" dominant-baseline="middle">FLAGSHIP</textPath>
+        </text>
+        <text class="label lbl_big" id="label_r_big" font-size="23">
+          <textPath href="#path_r_big" startOffset="50%" text-anchor="middle" dominant-baseline="middle">FLAGSHIP
+          </textPath>
+        </text>
+      </a>
+
+      <a href="pages/brand_story.html" aria-label="BRANDSTORY" id="link_rr">
+        <text class="label lbl_small label_side" id="label_rr" font-size="14">
+          <textPath href="#path_rr" startOffset="50%" text-anchor="middle" dominant-baseline="middle">BRANDSTORY</textPath>
+        </text>
+        <text class="label lbl_big" id="label_rr_big" font-size="23">
+          <textPath href="#path_rr_big" startOffset="50%" text-anchor="middle" dominant-baseline="middle">BRANDSTORY
+          </textPath>
+        </text>
+      </a>
+
+      <a href="index.html" aria-label="HOME" id="link_c">
+        <text class="label lbl_small label_side" id="label_c_small" font-size="14">
+          <textPath href="#path_c" startOffset="50%" text-anchor="middle" dominant-baseline="middle">HOME</textPath>
+        </text>
+        <text class="label lbl_big" id="label_c" font-size="23">
+          <textPath href="#path_c_big" startOffset="50%" text-anchor="middle" dominant-baseline="middle">HOME
+          </textPath>
+        </text>
+      </a>
+    </svg>
+  </header>
+
+  <div class="site">
+
+    <!-- ============================================================
+         1. HERO — main_visual_all
+         ============================================================ -->
+    <div class="hero_pin_wrapper">
+      <section class="section hero" id="hero">
+        <img class="hero_left_img" src="assets/home/images/hero_left_img.png" alt="">
+        <img class="hero_right_img" src="assets/home/images/hero_right_img.png" alt="">
+
+
+        <div class="hero_middle">
+          <div class="hero_jar_slot">
+            <canvas class="hero_jar_canvas" id="hero_jar_canvas" role="img"
+              aria-label="Sulwhasoo Concentrated Ginseng Renewing Cream Rich"></canvas>
+          </div>
+          <h1 class="hero_headline">
+            <span class="hero_headline_line1">
+              <span class="hero_reveal">Where Timeless</span>
+              <span class="hero_reveal">Wisdom</span>
+            </span>
+            <span class="hero_reveal">Meets Modern Sophistication,</span>
+            <br>
+            <span class="hero_reveal hero_headline_wordmark">Sulwhasoo</span>
+          </h1>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================================
+         2. IMAGE TEXT — image_txt
+         ============================================================ -->
+    <section class="section image_text" id="image_text">
+      <p class="image_text_word">
+        <span class="image_text_bracket">(</span>
+        <span class="image_text_media"><span class="image_text_s" aria-hidden="true">S</span></span>
+        <span class="image_text_bracket">)</span><span class="lowercase">ulwhasoo</span>
+      </p>
+      <!-- 병(hero_jar)이 도착해 사라진 뒤 이어서 떠오르는 카피. 원래 별도의
+           timeless 섹션 맨 위에 있었지만, 병이 사라지고 이 카피가 다 뜬 뒤에도
+           예전 timeless 섹션 분량만큼 한 번의 고정(pin) 구간 안에서 화면에
+           붙박여 있다가 풀리도록 image_text 쪽으로 옮겨왔다
+           (js/hero_jar.js의 setupHeroJarTravel). -->
+      <div class="timeless_top">
+        <p class="timeless_eyebrow">(TIMELESS BEAUTY)</p>
+        <p class="timeless_subhead">Where Culture Inspires Skincare</p>
+      </div>
+
+      <!-- timeless_top(eyebrow/subhead)이 다 뜬 뒤 이어서 나타나는 CTA(Figma node 4496:2195).
+           js/hero_jar.js(applyDiscoverReveal)가 스크롤 진행률에 맞춰 opacity/위치를 채운다. -->
+      <a class="discover_story" href="pages/brand_story.html" aria-label="Discover Our Story">
+        <span class="discover_story_text">Discover Our Story</span>
+        <span class="discover_story_arrow" aria-hidden="true">
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2V30" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19 23L12 30L5 23" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+    </section>
+
+
+    <!-- ============================================================
+         6. CULTURE — 가로 스크롤 갤러리 (6패널)
+         ============================================================ -->
+    <div class="culture_pin_wrapper">
+    <section class="section culture" id="culture">
+      <div class="culture_wrapper">
+        <img class="culture_wrapper_bg" src="" alt="" decoding="async">
+      </div>
+      <div class="culture_track">
+
+        <!-- panel 1 -->
+        <article class="culture_panel">
+          <img class="culture_bg" src="assets/home/culture_01_bg.png" alt="" decoding="async">
+          <div class="culture_overlay"></div>
+          <span class="culture_tag">Culture</span>
+          <div class="culture_body">
+            <p class="culture_title">&lt;FORTUNE LAND– Gold Leaf&gt;</p>
+            <p class="culture_desc">The 2018 Sulwha Cultural Exhibition: FORTUNE LAND – Gold Leaf will present new
+              artworks by 12 contemporary artists and teams who work with the Korean traditional “gold leaf” technique,
+              and 3 works by traditional gold leaf masters. The diverse spectator-participatory works, which reinterpret
+              the aesthetic sense of traditional gold leaf art in contemporary ways based on the theme “amusement park,”
+              will satisfy visitors’ five senses through a balance of popularity and artistic value, Eastern-Western
+              cultural exchange, and harmony of old and new.</p>
+          </div>
+          <div class="culture_poster_col">
+            <p class="culture_poster_caption">2018 Sulwha Cultural Exhibition</p>
+            <img class="culture_poster" src="assets/home/culture_01_poster.png" alt="FORTUNE LAND – Gold Leaf 포스터" decoding="async">
+          </div>
+        </article>
+
+        <!-- panel 2 -->
+        <article class="culture_panel">
+          <img class="culture_bg" src="assets/home/culture_02_bg.png" alt="" loading="lazy" decoding="async">
+          <div class="culture_overlay"></div>
+          <span class="culture_tag">Collection</span>
+          <div class="culture_body">
+            <p class="culture_title">&lt;Jaumsaeng Masterpiece Set Collection&gt;</p>
+            <p class="culture_desc">The zelkova wood vanity mirror reflects the elegant hues of the Jaumsaeng line; its
+              structure is the work of Master Joiner Jo Hwa-sin (Important Intangible Cultural Property No. 55), while
+              the metal fittings—adorned with Sipjangsaeng (Ten Symbols of Longevity) motifs such as deer, pine trees,
+              and rocks—were crafted by Master Metal Artisan Park Mun-yeol (Important Intangible Cultural Property No.
+              64). Together, these elements embody Sulwhasoo’s noble dedication through the exquisite artistry of
+              traditional masters.</p>
+          </div>
+          <div class="culture_poster_col">
+            <p class="culture_poster_caption">2018 Sulwha Masterpiece Collection</p>
+            <img class="culture_poster" src="assets/home/culture_02_poster.png"
+              alt="Jaumsaeng Masterpiece Set Collection 포스터" loading="lazy" decoding="async">
+          </div>
+        </article>
+
+        <!-- panel 3 -->
+        <article class="culture_panel">
+          <img class="culture_bg" src="assets/home/culture_03_bg.png" alt="" loading="lazy" decoding="async">
+          <div class="culture_overlay"></div>
+          <span class="culture_tag">Culture</span>
+          <div class="culture_body">
+            <p class="culture_title">&lt;Screen, the overlap of traditions and modern society&gt;</p>
+            <p class="culture_desc">Just as our ancestors used to enjoy the changes of scenery as they opened and closed
+              the Screens and doors in their houses, utilizing the media wall as media for the "screen" in downtown we
+              are looking at the traditions, and we see the modern society from within. This year was the year that
+              required consolation more than any other, Hoping to sympathize with viewers who are watching through the
+              enormous Screen in the city and wishing for the peaceful days to come back to us.</p>
+          </div>
+          <div class="culture_poster_col">
+            <p class="culture_poster_caption">2020 Sulwha Cultural Exhibition</p>
+            <img class="culture_poster" src="assets/home/culture_03_poster.png" alt="Screen 포스터" loading="lazy" decoding="async">
+          </div>
+        </article>
+
+        <!-- panel 4 -->
+        <article class="culture_panel">
+          <img class="culture_bg" src="assets/home/culture_04_bg.png" alt="" loading="lazy" decoding="async">
+          <div class="culture_overlay"></div>
+          <span class="culture_tag">Collection</span>
+          <div class="culture_body">
+            <p class="culture_title">&lt;Silan Masterpiece Collection&gt;</p>
+            <p class="culture_desc">This silver box, crafted with 99.9% purity by Master Kim Young-hee (Intangible
+              Cultural Heritage No.18), features a lotus flower, a representative royal motif, and amber (symbolizing
+              Sulwhasoo's representative color) set in the center, decorated with arabesque patterns symbolizing
+              reincarnation and resurrection on an openwork jade plate, and six pearls and jadeite arranged in balance
+              along the edges.<br><br>Centered on the middle, a phoenix, an imaginary animal symbolizing
+              'auspiciousness,' sways gently on a spring, adding a sense of rhythm to complete a small universe on the
+              silver box.</p>
+          </div>
+          <div class="culture_poster_col">
+            <p class="culture_poster_caption">2020 Sulwha Masterpiece Collection</p>
+            <img class="culture_poster" src="assets/home/culture_04_poster.png" alt="Silan Masterpiece Collection 포스터" loading="lazy" decoding="async">
+          </div>
+        </article>
+
+        <!-- panel 5 -->
+        <article class="culture_panel">
+          <img class="culture_bg" src="assets/home/culture_05_bg.png" alt="" loading="lazy" decoding="async">
+          <div class="culture_overlay"></div>
+          <span class="culture_tag">Project</span>
+          <div class="culture_body">
+            <p class="culture_title">&lt;Season 1 Gakgesuri&gt;</p>
+            <p class="culture_desc">A traditional wooden cabinet from the late Joseon Dynasty, designed to store
+              valuables such as documents, jewelry, or medicine. Its chest-like form features hinged doors that open to
+              reveal multiple drawers, while metal fittings on the corners and hinges enhance its decorative elegance.
+            </p>
+          </div>
+          <div class="culture_poster_col">
+            <p class="culture_poster_caption">2022 Seolhwa Project</p>
+            <img class="culture_poster" src="assets/home/culture_05_poster.png" alt="Season 1 Gakgesuri 포스터" loading="lazy" decoding="async">
+          </div>
+        </article>
+
+        <!-- panel 6 -->
+        <article class="culture_panel">
+          <img class="culture_bg" src="assets/home/culture_06_bg.png" alt="" loading="lazy" decoding="async">
+          <div class="culture_overlay"></div>
+          <span class="culture_tag">Project</span>
+          <div class="culture_body">
+            <p class="culture_title">&lt;Season 2 Minhwa&gt;</p>
+            <p class="culture_desc">Minhwa is a Korean folk art that emerged from everyday life during the Joseon
+              Dynasty, expressing wishes for peace and prosperity. Featuring symbolic motifs like tigers, dragons, lotus
+              flowers, peonies, and bookshelves, it is known for its bold compositions and vibrant colors.</p>
+          </div>
+          <div class="culture_poster_col">
+            <p class="culture_poster_caption">2025 Seolhwa Project</p>
+            <img class="culture_poster" src="assets/home/culture_06_poster.png" alt="Season 2 Minhwa 포스터" loading="lazy" decoding="async">
+          </div>
+        </article>
+
+      </div>
+      <a href="pages/brand_story.html" class="culture_more_btn">Culture ></a>
+
+      <!-- 패널마다 따로 있던 dot을 하나로 통합 — 자동 스크롤과 함께 2초 동안 차오르는 애니메이션(js/main.js) -->
+      <div class="culture_dots">
+        <button class="culture_dot" type="button" aria-label="1번째 카드로 이동"><span
+            class="culture_dot_fill"></span></button>
+        <button class="culture_dot" type="button" aria-label="2번째 카드로 이동"><span
+            class="culture_dot_fill"></span></button>
+        <button class="culture_dot" type="button" aria-label="3번째 카드로 이동"><span
+            class="culture_dot_fill"></span></button>
+        <button class="culture_dot" type="button" aria-label="4번째 카드로 이동"><span
+            class="culture_dot_fill"></span></button>
+        <button class="culture_dot" type="button" aria-label="5번째 카드로 이동"><span
+            class="culture_dot_fill"></span></button>
+        <button class="culture_dot" type="button" aria-label="6번째 카드로 이동"><span
+            class="culture_dot_fill"></span></button>
+      </div>
+    </section>
+    </div>
+
+    <!-- ============================================================
+         7. SALON / STORY LIST
+         ============================================================ -->
+    <section class="section salon" id="salon">
+      <div class="salon_grid">
+        <div class="salon_lines">
+          <div class="salon_line_v salon_line_v_1"></div>
+          <div class="salon_line_v salon_line_v_2"></div>
+          <div class="salon_line_h salon_line_h_1"></div>
+          <div class="salon_line_h salon_line_h_2"></div>
+          <div class="salon_line_h salon_line_h_3"></div>
+          <div class="salon_line_h salon_line_h_4"></div>
+          <div class="salon_line_h salon_line_h_5"></div>
+          <div class="salon_line_h salon_line_h_6"></div>
+          <div class="salon_line_h salon_line_h_7"></div>
+        </div>
+
+        <div class="salon_image_box salon_image_box_right salon_row_1" data-row="0"><img src="assets/home/salon_06.png"
+            alt="A Moon Jar Shaped by Needle and Thread"></div>
+
+        <div class="salon_image_box salon_image_box_left salon_row_2" data-row="1"><img src="assets/home/salon_05.png"
+            alt="Reflections with Traditional Korean Tree Art"></div>
+
+        <div class="salon_image_box salon_image_box_right salon_row_3" data-row="2"><img src="assets/home/salon_04.png"
+            alt="Seal a Story, Stroke Fortune"></div>
+
+        <div class="salon_image_box salon_image_box_left salon_row_4" data-row="3"><img src="assets/home/salon_03.png"
+            alt="Sulwhasoo and Contemporary Ceramics"></div>
+
+        <div class="salon_image_box salon_image_box_right salon_row_5" data-row="4"><img src="assets/home/salon_02.png"
+            alt="Wrap, the Meaning of Blessing"></div>
+
+        <div class="salon_image_box salon_image_box_left salon_row_6" data-row="5"><img src="assets/home/salon_01.png"
+            alt="Capturing the Beauty of Eastern & Western"></div>
+
+      </div>
+
+      <!-- 스크롤에 따라 JS(IntersectionObserver)로 표시/교체되는 고정 텍스트 오버레이 -->
+      <div class="salon_fixed_text">
+        <div class="salon_panel is_active">
+          <p class="salon_number">01</p>
+          <p class="salon_title"><span>A Moon Jar Shaped</span><span>by Needle and Thread</span></p>
+        </div>
+        <div class="salon_panel">
+          <p class="salon_number">02</p>
+          <p class="salon_title"><span>Reflections with</span><span>Traditional Korean Tree Art</span></p>
+        </div>
+        <div class="salon_panel">
+          <p class="salon_number">03</p>
+          <p class="salon_title"><span>Seal a Story,</span><span>Stroke Fortune</span></p>
+        </div>
+        <div class="salon_panel">
+          <p class="salon_number">04</p>
+          <p class="salon_title"><span>Sulwhasoo and</span><span>Contemporary Ceramics</span></p>
+        </div>
+        <div class="salon_panel">
+          <p class="salon_number">05</p>
+          <p class="salon_title"><span>Wrap, the Meaning</span><span>of Blessing</span></p>
+        </div>
+        <div class="salon_panel">
+          <p class="salon_number">06</p>
+          <p class="salon_title"><span>Capturing the Beauty of</span><span>Eastern &amp; Western</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 텍스트가 사라진 뒤, 기존 View Programs가 있던 자리에서 이어지는 클로징 문구.
+         stationery_pin_wrapper와 동일한 방식(sticky + 여유 높이)으로, 스크롤을 계속하면
+         뷰포트 중앙까지 내려와 잠시 멈춘 뒤 다음 섹션(stationery)으로 넘어간다. -->
+    <div class="salon_final_pin_wrapper">
+      <div class="salon_final_pin">
+        <div class="salon_final_panel">
+          <div class="salon_final_title_group">
+            <p class="salon_final_title"><span>Art &amp; Heritage to life</span><span>Salon Sulwhasoo</span></p>
+            <p class="salon_final_desc">
+              <span>A space where harmony and balance between inner and</span>
+              <span>outer beauty bring true beauty to life— </span>
+              <span>a cultural and artistic space infused with </span>
+              <span>Sulwhasoo&rsquo;s unique philosophy. </span>
+            </p>
+          </div>
+          <a class="salon_final_cta" href="pages/flagship.html">View Programs</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         8. STATIONERY — Rooted In Culture Flower In Skin
+         ============================================================ -->
+    <div class="stationery_pin_wrapper">
+      <section class="section stationery" id="stationery">
+        <div class="stationery_inner">
+          <div class="stationery_top">
+            <p class="stationery_heading">Rooted In Culture Flower In Skin</p>
+            <p class="stationery_heading stationery_heading_row">
+              Sulwhasoo
+              <span class="stationery_icon_slot"><img class="hero_travel_image hero_travel_image_home"
+                  id="hero_travel_image" src="assets/home/images/best_seller_serum.png"
+                  alt="First Care Activating Serum VI"></span>
+              Unlocks Your Natural Glow
+            </p>
+          </div>
+          <div class="stationery_bottom">
+            <p class="stationery_eyebrow"><span class="stationery_eyebrow_dot"></span>Rooted in wisdom, blooming in skin
+            </p>
+            <p class="stationery_desc">A fundamental transformation of the skin rooted in deep tradition.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- stationery -> best_seller 이미지 이동 구간을 늘리기 위한 여유 스크롤 공간.
+         높이는 js/home.js가 런타임에 계산해 채워 넣는다(원래 이동 거리의 4배가 되도록). -->
+    <div class="stationery_travel_spacer"></div>
+
+    <!-- ============================================================
+         9. BEST SELLER — 섹션이 화면에 고정된 채로 스크롤하면 제품 슬라이드가
+         다이얼처럼 한 칸씩 자동으로 회전하며 가운데로 와서 멈추는 캐러셀
+         (Figma node 4217:1436 기반, js/home.js setupBestSellerDial).
+         .best_seller_pin_wrapper 가 hero/stationery와 같은 pin-wrapper 패턴 —
+         안에 남긴 여유 스크롤 구간(runway)만큼 .best_seller가 position:sticky로
+         붙박여 있는 동안 스크롤 진행률이 슬라이드 인덱스로 변환된다.
+         ============================================================ -->
+    <div class="best_seller_pin_wrapper">
+      <section class="section best_seller" id="best_seller">
+        <div class="best_seller_txt">
+          <div class="best_seller_label">
+            <span class="best_seller_label_mark"></span>
+            <span class="best_seller_label_text">BEST SELLER</span>
+          </div>
+          <p class="best_seller_subcopy">The fruit of skin elasticity, perfected through wisdom accumulated over time.
+          </p>
+        </div>
+
+        <div class="best_seller_dial">
+
+          <!-- slide 1: First Care Activating Serum VI (stationery 모프 애니메이션 도착지) -->
+          <div class="best_seller_slide best_seller_slide_serum">
+            <div class="best_seller_main">
+              <div class="best_seller_hero">
+                <div class="best_seller_hero_visual">
+                  <img class="best_seller_hero_texture best_seller_hero_texture_serum"
+                    src="assets/home/images/best_seller_serum_texture.png" alt="">
+                  <img class="best_seller_hero_image best_seller_hero_image_serum"
+                    src="assets/home/images/best_seller_serum.png" alt="First Care Activating Serum VI">
+                </div>
+                <dl class="best_seller_stats">
+                  <div class="best_seller_stat">
+                    <dt class="best_seller_stat_label">Inner Dryness</dt>
+                    <dd class="best_seller_stat_value">+68.2%</dd>
+                  </div>
+                  <div class="best_seller_stat">
+                    <dt class="best_seller_stat_label">Inner Elasticity</dt>
+                    <dd class="best_seller_stat_value">+6.0%</dd>
+                  </div>
+                  <div class="best_seller_stat">
+                    <dt class="best_seller_stat_label">Texture &amp; Pores</dt>
+                    <dd class="best_seller_stat_value">+15.4%</dd>
+                  </div>
+                  <div class="best_seller_stat">
+                    <dt class="best_seller_stat_label">Dullness</dt>
+                    <dd class="best_seller_stat_value">-2.6%</dd>
+                  </div>
+                  <div class="best_seller_stat">
+                    <dt class="best_seller_stat_label">Fine Lines</dt>
+                    <dd class="best_seller_stat_value">-27.2%</dd>
+                  </div>
+                </dl>
+              </div>
+              <p class="best_seller_product_name">First Care Activating<br>Serum VI</p>
+            </div>
+          </div>
+
+          <!-- slide 2: Concentrated Ginseng Rejuvenating Cream Rich -->
+          <div class="best_seller_slide best_seller_slide_cream">
+            <div class="best_seller_main">
+              <div class="best_seller_hero">
+                <div class="best_seller_hero_visual">
+                  <img class="best_seller_hero_texture best_seller_hero_texture_cream"
+                    src="assets/home/images/best_seller_cream_texture.png" alt="">
+                  <img class="best_seller_hero_image best_seller_hero_image_cream"
+                    src="assets/home/images/best_seller_cream.png" alt="Concentrated Ginseng Rejuvenating Cream Rich">
+                </div>
+                <dl class="best_seller_stats">
+                  <div class="best_seller_stat">
+                    <dt class="best_seller_stat_label">Density</dt>
+                    <dd class="best_seller_stat_value">100%</dd>
+                  </div>
+                  <div class="best_seller_stat">
+                    <dt class="best_seller_stat_label">Repairs Collagen</dt>
+                    <dd class="best_seller_stat_value">38%</dd>
+                  </div>
+                  <div class="best_seller_stat">
+                    <dt class="best_seller_stat_label">Wrinkles</dt>
+                    <dd class="best_seller_stat_value">-47.6%</dd>
+                  </div>
+                  <div class="best_seller_stat">
+                    <dt class="best_seller_stat_label">Shine</dt>
+                    <dd class="best_seller_stat_value">+45.4%</dd>
+                  </div>
+                  <div class="best_seller_stat">
+                    <dt class="best_seller_stat_label">Lasting Elasticity</dt>
+                    <dd class="best_seller_stat_value">24 hours</dd>
+                  </div>
+                </dl>
+              </div>
+              <p class="best_seller_product_name">Concentrated Ginseng Rejuvenating<br>Cream Rich</p>
+            </div>
+          </div>
+
+          <!-- slide 3: UV Daily Essential Sunscreen -->
+          <div class="best_seller_slide best_seller_slide_sunscreen">
+            <div class="best_seller_main">
+              <div class="best_seller_hero">
+                <div class="best_seller_hero_visual">
+                  <img class="best_seller_hero_texture best_seller_hero_texture_sunscreen"
+                    src="assets/home/images/best_seller_sunscreen_texture.png" alt="">
+                  <img class="best_seller_hero_image best_seller_hero_image_sunscreen"
+                    src="assets/home/images/best_seller_sunscreen.png" alt="UV Daily Essential Sunscreen">
+                </div>
+                <dl class="best_seller_stats">
+                  <div class="best_seller_stat">
+                    <dt class="best_seller_stat_label">Wrinkle Improvement</dt>
+                    <dd class="best_seller_stat_value">+9.6%</dd>
+                  </div>
+                  <div class="best_seller_stat">
+                    <dt class="best_seller_stat_label">Moisture Level</dt>
+                    <dd class="best_seller_stat_value">+12.9%</dd>
+                  </div>
+                  <div class="best_seller_stat">
+                    <dt class="best_seller_stat_label">Elasticity Improvement</dt>
+                    <dd class="best_seller_stat_value">+15.7%</dd>
+                  </div>
+                  <div class="best_seller_stat">
+                    <dt class="best_seller_stat_label">Skin Barrier</dt>
+                    <dd class="best_seller_stat_value">+20.4%</dd>
+                  </div>
+                  <div class="best_seller_stat">
+                    <dt class="best_seller_stat_label">Instant Skin Cooling</dt>
+                    <dd class="best_seller_stat_value">-4.8℃</dd>
+                  </div>
+                </dl>
+              </div>
+              <p class="best_seller_product_name">UV Daily Essential<br>Sunscreen</p>
+            </div>
+          </div>
+
+          <!-- slide 4: View More CTA -->
+          <a href="pages/product.html" class="best_seller_slide best_seller_slide_cta">
+            <span class="best_seller_button">
+              <span>View More</span>
+              <img class="best_seller_button_arrow" src="assets/home/images/best_seller_arrow_right.svg" alt="">
+            </span>
+          </a>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================================
+         10. REVIEW
+         ============================================================ -->
+    <section class="section review" id="review">
+      <p class="review_heading">Chosen by the world Sulwhasoo</p>
+
+      <div class="review_canvas">
+        <div class="review_card_float review_card_01">
+          <div class="review_card_top">
+            <span class="review_quote_mark review_quote_mark_open">&ldquo;</span>
+            <div class="review_card_inner">
+              <div class="review_card_body">
+                <div class="review_stars">
+                  <img src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt="">
+                </div>
+                <p class="review_quote">I overall really liked how this cream performed on my skin, so I decided to
+                  get it for my elderly mother as well.</p>
+              </div>
+              <span class="review_quote_mark review_quote_mark_close">&ldquo;</span>
+            </div>
+          </div>
+          <p class="review_product">Concentrated Ginseng Rejuvenating Cream</p>
+        </div>
+
+        <div class="review_card_float review_card_02">
+          <div class="review_card_top">
+            <span class="review_quote_mark review_quote_mark_open">&ldquo;</span>
+            <div class="review_card_inner">
+              <div class="review_card_body">
+                <div class="review_stars">
+                  <img src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt="">
+                </div>
+                <p class="review_quote">Love how this glides and blends in beautifully! I bought this online praying
+                  that the picked the right color and it sure is the perfect shade. The extra refill is a plus and
+                  also the added SPF. Live the light fragrance also.</p>
+              </div>
+              <span class="review_quote_mark review_quote_mark_close">&ldquo;</span>
+            </div>
+          </div>
+          <p class="review_product">Perfecting Cushion</p>
+        </div>
+
+        <div class="review_card_float review_card_03">
+          <div class="review_card_top">
+            <span class="review_quote_mark review_quote_mark_open">&ldquo;</span>
+            <div class="review_card_inner">
+              <div class="review_card_body">
+                <div class="review_stars">
+                  <img src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt="">
+                </div>
+                <p class="review_quote">Noticed a change in my pores and the tone of my skin after a couple of weeks
+                  of use! Love this serum</p>
+              </div>
+              <span class="review_quote_mark review_quote_mark_close">&ldquo;</span>
+            </div>
+          </div>
+          <p class="review_product">Concentrated Ginseng Rejuvenating Serum</p>
+        </div>
+
+        <div class="review_card_float review_card_04">
+          <div class="review_card_top">
+            <span class="review_quote_mark review_quote_mark_open">&ldquo;</span>
+            <div class="review_card_inner">
+              <div class="review_card_body">
+                <div class="review_stars">
+                  <img src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt="">
+                </div>
+                <p class="review_quote">Best quality<br>Results speak for themselves and my skin has never looked
+                  better</p>
+              </div>
+              <span class="review_quote_mark review_quote_mark_close">&ldquo;</span>
+            </div>
+          </div>
+          <p class="review_product">Concentrated Ginseng Rejuvenating Serum</p>
+        </div>
+
+        <div class="review_card_float review_card_05">
+          <div class="review_card_top">
+            <span class="review_quote_mark review_quote_mark_open">&ldquo;</span>
+            <div class="review_card_inner">
+              <div class="review_card_body">
+                <div class="review_stars">
+                  <img src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt="">
+                </div>
+                <p class="review_quote review_quote_nowrap">Very lovely feeling in the morning routine.</p>
+              </div>
+              <span class="review_quote_mark review_quote_mark_close">&ldquo;</span>
+            </div>
+          </div>
+          <p class="review_product">First Care Activating Serum VI</p>
+        </div>
+
+        <div class="review_card_float review_card_06">
+          <div class="review_card_top">
+            <span class="review_quote_mark review_quote_mark_open">&ldquo;</span>
+            <div class="review_card_inner">
+              <div class="review_card_body">
+                <div class="review_stars">
+                  <img src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt="">
+                </div>
+                <p class="review_quote">I have been using this brand cream and serum for the past 6 months and I
+                  love it. Will be ordering more</p>
+              </div>
+              <span class="review_quote_mark review_quote_mark_close">&ldquo;</span>
+            </div>
+          </div>
+          <p class="review_product">Concentrated Ginseng Rejuvenating Cream</p>
+        </div>
+
+        <div class="review_card_float review_card_07">
+          <div class="review_card_top">
+            <span class="review_quote_mark review_quote_mark_open">&ldquo;</span>
+            <div class="review_card_inner">
+              <div class="review_card_body">
+                <div class="review_stars">
+                  <img src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt="">
+                </div>
+                <p class="review_quote">I love how gentle the scent is.<br>This moisturizer is rich and creamy but
+                  doesn’t leave my skin oily. I love how long lasting it is and notice the plump in my skin after a
+                  few days.</p>
+              </div>
+              <span class="review_quote_mark review_quote_mark_close">&ldquo;</span>
+            </div>
+          </div>
+          <p class="review_product">Concentrated Ginseng Rejuvenating Cream</p>
+        </div>
+
+        <div class="review_card_float review_card_08">
+          <div class="review_card_top">
+            <span class="review_quote_mark review_quote_mark_open">&ldquo;</span>
+            <div class="review_card_inner">
+              <div class="review_card_body">
+                <div class="review_stars">
+                  <img src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt="">
+                </div>
+                <p class="review_quote">I love this serum! It absorbed into my skin flawlessly and didn’t leave a
+                  sticky tacky feeling like some serums I’ve used do. It has a pleasant citrusy scent. I have
+                  combination skin and it worked great for me! Received a complimentary sample.</p>
+              </div>
+              <span class="review_quote_mark review_quote_mark_close">&ldquo;</span>
+            </div>
+          </div>
+          <p class="review_product">First Care Activating Serum VI</p>
+        </div>
+
+        <div class="review_card_float review_card_09">
+          <div class="review_card_top">
+            <span class="review_quote_mark review_quote_mark_open">&ldquo;</span>
+            <div class="review_card_inner">
+              <div class="review_card_body">
+                <div class="review_stars">
+                  <img src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt="">
+                </div>
+                <p class="review_quote review_quote_nowrap">The best ginseng</p>
+              </div>
+              <span class="review_quote_mark review_quote_mark_close">&ldquo;</span>
+            </div>
+          </div>
+          <p class="review_product">First Care Activating Serum VI</p>
+        </div>
+
+        <div class="review_card_float review_card_10">
+          <div class="review_card_top">
+            <span class="review_quote_mark review_quote_mark_open">&ldquo;</span>
+            <div class="review_card_inner">
+              <div class="review_card_body">
+                <div class="review_stars">
+                  <img src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt="">
+                </div>
+                <p class="review_quote">Love the cleansing oil. The silky feel and how well it works is amazing. I
+                  definitely recommend it for sensitive skin. Pretty much every other brand gives me a rash.</p>
+              </div>
+              <span class="review_quote_mark review_quote_mark_close">&ldquo;</span>
+            </div>
+          </div>
+          <a class="review_product review_product_link" href="https://yotpo.com/go/dmfGAVbr" target="_blank"
+            rel="noopener noreferrer">Jumbo Gentle Cleansing Oil</a>
+        </div>
+
+        <div class="review_card_float review_card_11">
+          <div class="review_card_top">
+            <span class="review_quote_mark review_quote_mark_open">&ldquo;</span>
+            <div class="review_card_inner">
+              <div class="review_card_body">
+                <div class="review_stars">
+                  <img src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt="">
+                </div>
+                <p class="review_quote">I love all of their products. Its done amazing things for my skin!</p>
+              </div>
+              <span class="review_quote_mark review_quote_mark_close">&ldquo;</span>
+            </div>
+          </div>
+          <p class="review_product">Concentrated Ginseng Rejuvenating Cream</p>
+        </div>
+
+        <div class="review_card_float review_card_12">
+          <div class="review_card_top">
+            <span class="review_quote_mark review_quote_mark_open">&ldquo;</span>
+            <div class="review_card_inner">
+              <div class="review_card_body">
+                <div class="review_stars">
+                  <img src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt="">
+                </div>
+                <p class="review_quote">this is my life-saver serum!! I can not use any other skin care without this
+                  as the first step</p>
+              </div>
+              <span class="review_quote_mark review_quote_mark_close">&ldquo;</span>
+            </div>
+          </div>
+          <p class="review_product">First Care Activating Serum VI</p>
+        </div>
+
+        <div class="review_card_float review_card_13">
+          <div class="review_card_top">
+            <span class="review_quote_mark review_quote_mark_open">&ldquo;</span>
+            <div class="review_card_inner">
+              <div class="review_card_body">
+                <div class="review_stars">
+                  <img src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt="">
+                </div>
+                <p class="review_quote">My go to cleanser! Perfectly cleansed and leaves skin soft and smooth and
+                  ready for all the other fabulous effective Sulwhasoo skin care!</p>
+              </div>
+              <span class="review_quote_mark review_quote_mark_close">&ldquo;</span>
+            </div>
+          </div>
+          <p class="review_product">Gentle Cleansing Foam</p>
+        </div>
+
+        <div class="review_card_float review_card_14">
+          <div class="review_card_top">
+            <span class="review_quote_mark review_quote_mark_open">&ldquo;</span>
+            <div class="review_card_inner">
+              <div class="review_card_body">
+                <div class="review_stars">
+                  <img src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt="">
+                </div>
+                <p class="review_quote">People are asking what product i am using as they can see a huge difference
+                  in my skin - receiving many compliments!!</p>
+              </div>
+              <span class="review_quote_mark review_quote_mark_close">&ldquo;</span>
+            </div>
+          </div>
+          <p class="review_product">Gentle Cleansing Foam</p>
+        </div>
+
+        <div class="review_card_float review_card_15">
+          <div class="review_card_top">
+            <span class="review_quote_mark review_quote_mark_open">&ldquo;</span>
+            <div class="review_card_inner">
+              <div class="review_card_body">
+                <div class="review_stars">
+                  <img src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt=""><img src="assets/home/star.svg" alt=""><img
+                    src="assets/home/star.svg" alt="">
+                </div>
+                <p class="review_quote">I love the way this serum feels…so light with a fresh clean scent. I start
+                  my skincare routine with this every day and it’s the beginning and the foundation of my daily
+                  skincare routine!<br>I love this so much!</p>
+              </div>
+              <span class="review_quote_mark review_quote_mark_close">&ldquo;</span>
+            </div>
+          </div>
+          <p class="review_product">First Care Activating Serum VI</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         11. FLAGSHIP STORE
+         ============================================================ -->
+    <div class="flagship_pin_wrapper">
+    <section class="section flagship" id="flagship">
+      <img class="flagship_bg flagship_bg01 is_active" src="assets/home/flagship_bg.png" alt="북촌 플래그십 스토어 야경">
+      <img class="flagship_bg flagship_bg02" src="assets/home/images/home_flagship_bg_02.jpg" alt="북촌 플래그십 스토어 야경">
+      <div class="flagship_overlay"></div>
+
+      <div class="flagship_text">
+        <p class="flagship_title">Flagship Store</p>
+        <p class="flagship_desc">In the heart of Seoul,<br>Bukchon preserves the timeless spirit of Korean
+          tradition.<br>A home where a 1930s hanok and a 1960s Western-style house come together,<br>reflecting the
+          essence of Sulwhasoo.</p>
+      </div>
+
+      <div class="flagship_card">
+        <div class="flagship_card_inner">
+          <div class="flagship_card_slides">
+            <div class="flagship_card_top flagship_card01 is_active">
+              <div class="flagship_card_media">
+                <div class="flagship_card_image_wrap">
+                  <img class="flagship_card_image" src="assets/home/flagship_card.png" alt="Jihambo 선물 포장 서비스">
+                  <p class="flagship_card_title">Jihambo</p>
+                </div>
+              </div>
+              <p class="flagship_card_desc">Sulwhasoo's signature gift-wrapping service inspired by the Korean
+                tradition of bojagi.</p>
+            </div>
+            <div class="flagship_card_top flagship_card02">
+              <div class="flagship_card_media">
+                <div class="flagship_card_image_wrap">
+                  <img class="flagship_card_image" src="assets/home/flagship_card02.png" alt="Engraving 각인 서비스">
+                  <p class="flagship_card_title">Engraving</p>
+                </div>
+              </div>
+              <p class="flagship_card_desc">Add a special touch to your gift with our complimentary engraving
+                service.</p>
+            </div>
+          </div>
+          <div class="flagship_counter is_active">
+            <svg class="flagship_counter_ring" viewBox="0 0 80 80" aria-hidden="true">
+              <circle class="flagship_counter_ring_fill" cx="40" cy="40" r="39"></circle>
+            </svg>
+            <p class="flagship_counter_num">1 / 2</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flagship_cursor" aria-hidden="true"><span>Click</span></div>
+      <a class="flagship_link" href="pages/flagship.html" aria-label="Flagship Store 자세히 보기"></a>
+    </section>
+    </div>
+
+
+
+    <footer id="footer" data-component="footer"></footer>
+
+
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,694 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sulwhasoo · Product</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- <link rel="stylesheet" href="../css/reset.css"> -->
+  <link rel="stylesheet" href="../components/header/header.css">
+  <link rel="stylesheet" href="../components/footer/footer.css">
+  <link rel="stylesheet" href="../css/product.css">
+  <script src="../components/header/header.js" defer></script>
+  <script src="../components/footer/footer.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.3.25/dist/lenis.min.js"></script>
+  <script src="../js/common.js" defer></script>
+  <script src="../js/product.js" defer></script>
+</head>
+<body>
+
+<header class="arc_nav" id="arc_nav">
+  <svg id="arc_svg" viewBox="0 0 1920 260" preserveAspectRatio="xMidYMid meet" role="banner" aria-label="설화수">
+    <defs>
+      <filter id="soft_edge" x="-30%" y="-60%" width="160%" height="240%">
+        <feGaussianBlur stdDeviation="11"/>
+      </filter>
+      <!-- 흰 호 끝을 투명하게 페이드아웃 — 끝선이 뚝 끊겨 보이지 않도록 -->
+      <linearGradient id="fade_l" gradientUnits="userSpaceOnUse">
+        <stop offset="0%"  stop-color="#FFFFFF" stop-opacity="1"/>
+        <stop offset="85%" stop-color="#FFFFFF" stop-opacity="1"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="fade_r" gradientUnits="userSpaceOnUse">
+        <stop offset="0%"  stop-color="#FFFFFF" stop-opacity="1"/>
+        <stop offset="85%" stop-color="#FFFFFF" stop-opacity="1"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+
+    <!-- 오렌지 타원: 블러는 여기에만 걸린다 -->
+    <ellipse id="orb" cx="960" cy="-125" rx="367.5" ry="312"
+             fill="var(--orange)" filter="url(#soft_edge)"/>
+
+    <!-- 호버 감지용 투명 타원 (블러 없음) -->
+    <ellipse id="hit" class="hit" cx="960" cy="-125" rx="367.5" ry="312"/>
+
+    <!-- 얇은 흰 호: 활성 항목 자리에서 끊긴다(그 자리가 늘 움직인다), 바깥쪽 끝은 그라디언트로 사라진다 -->
+    <path id="arc_l" class="arc_line" stroke="url(#fade_l)"/>
+    <path id="arc_r" class="arc_line" stroke="url(#fade_r)"/>
+
+    <!-- 곡선을 따라 흐르는 작은 라벨용 보이지 않는 경로 -->
+    <path id="path_l" fill="none" stroke="none"/>
+    <path id="path_r" fill="none" stroke="none"/>
+
+    <!-- 큰(활성) 상태 PRODUCTS/FLAGSHIP용 경로 — 호와 같은 반지름, 더 넓은 폭 -->
+    <path id="path_l_big" fill="none" stroke="none"/>
+    <path id="path_r_big" fill="none" stroke="none"/>
+
+    <!-- CULTURE: PRODUCTS/FLAGSHIP과 같은 구조, 더 바깥쪽 자리 -->
+    <path id="path_rr" fill="none" stroke="none"/>
+    <path id="path_rr_big" fill="none" stroke="none"/>
+
+    <!-- ABOUT: 다이얼 회전 중에는 다른 항목과 같은 방식으로 곡선 위에 놓인다 -->
+    <path id="path_c" fill="none" stroke="none"/>
+    <path id="path_c_big" fill="none" stroke="none"/>
+
+    <!-- 워드마크: 고정 -->
+    <a href="../index.html" aria-label="Sulwhasoo Home" id="link_wordmark">
+      <text class="wordmark" id="wordmark" x="960" y="65"
+            font-size="42" text-anchor="middle">Sulwhasoo</text>
+    </a>
+
+    <!-- PRODUCTS: 작은 상태(곡선 텍스트, 선 아래) + 큰 상태(직선, 벌어진 호 중간) -->
+    <a href="product.html" aria-label="PRODUCTS" id="link_l">
+      <text class="label lbl_small label_side" id="label_l" font-size="14">
+        <textPath href="#path_l" startOffset="50%" text-anchor="middle"
+                  dominant-baseline="middle">PRODUCTS</textPath>
+      </text>
+      <text class="label lbl_big" id="label_l_big" font-size="23">
+        <textPath href="#path_l_big" startOffset="50%" text-anchor="middle"
+                  dominant-baseline="middle">PRODUCTS</textPath>
+      </text>
+    </a>
+
+    <!-- FLAGSHIP: 동일 구조 -->
+    <a href="flagship.html" aria-label="FLAGSHIP" id="link_r">
+      <text class="label lbl_small label_side" id="label_r" font-size="14">
+        <textPath href="#path_r" startOffset="50%" text-anchor="middle"
+                  dominant-baseline="middle">FLAGSHIP</textPath>
+      </text>
+      <text class="label lbl_big" id="label_r_big" font-size="23">
+        <textPath href="#path_r_big" startOffset="50%" text-anchor="middle"
+                  dominant-baseline="middle">FLAGSHIP</textPath>
+      </text>
+    </a>
+
+    <!-- BRANDSTORY: PRODUCTS/FLAGSHIP과 동일한 구조, 더 바깥쪽 자리 -->
+    <a href="brand_story.html" aria-label="BRANDSTORY" id="link_rr">
+      <text class="label lbl_small label_side" id="label_rr" font-size="14">
+        <textPath href="#path_rr" startOffset="50%" text-anchor="middle"
+                  dominant-baseline="middle">BRANDSTORY</textPath>
+      </text>
+      <text class="label lbl_big" id="label_rr_big" font-size="23">
+        <textPath href="#path_rr_big" startOffset="50%" text-anchor="middle"
+                  dominant-baseline="middle">BRANDSTORY</textPath>
+      </text>
+    </a>
+
+    <!-- ABOUT: 다른 4개 항목과 동일한 구조 — 다이얼이 돌면 이 자리에 어떤 항목이든 들어올 수 있다 -->
+    <a href="../index.html" aria-label="HOME" id="link_c">
+      <text class="label lbl_small label_side" id="label_c_small" font-size="14">
+        <textPath href="#path_c" startOffset="50%" text-anchor="middle"
+                  dominant-baseline="middle">HOME</textPath>
+      </text>
+      <text class="label lbl_big" id="label_c" font-size="23">
+        <textPath href="#path_c_big" startOffset="50%" text-anchor="middle"
+                  dominant-baseline="middle">HOME</textPath>
+      </text>
+    </a>
+  </svg>
+</header>
+
+  <div class="stage" data-scale-stage>
+  <div class="page">
+
+    <!-- ===================== INTRO / CATEGORY NAV ===================== -->
+    <section class="product_nav">
+      <div class="product_nav_inner">
+        <h1 class="product_title">Product</h1>
+        <div class="product_tabs_wrap">
+          <nav class="product_tabs" aria-label="Product categories">
+            <button type="button" class="product_tab is_active" data-tab="best">Best Seller</button>
+            <button type="button" class="product_tab_sub" data-tab="line">Product Line</button>
+            <button type="button" class="product_tab_sub" data-tab="type">Product Type</button>
+            <button type="button" class="product_tab_sub" data-tab="concern">Skin Concern</button>
+          </nav>
+
+          <div class="product_subtabs" data-subtabs-for="type" hidden>
+            <button type="button" class="product_subtab is_active" data-subtab="cleansing">Cleansing</button>
+            <button type="button" class="product_subtab" data-subtab="first-care-activating" disabled aria-disabled="true">First Care Activating</button>
+            <button type="button" class="product_subtab" data-subtab="water" disabled aria-disabled="true">Water</button>
+            <button type="button" class="product_subtab" data-subtab="emulsion" disabled aria-disabled="true">Emulsion</button>
+            <button type="button" class="product_subtab" data-subtab="serum-ampoule" disabled aria-disabled="true">Serum/Ampoule</button>
+            <button type="button" class="product_subtab" data-subtab="eye-care" disabled aria-disabled="true">Eye Care</button>
+            <button type="button" class="product_subtab" data-subtab="cream" disabled aria-disabled="true">Cream</button>
+            <button type="button" class="product_subtab" data-subtab="sun-care" disabled aria-disabled="true">Sun Care</button>
+            <button type="button" class="product_subtab" data-subtab="mask-pack" disabled aria-disabled="true">Mask/Pack</button>
+          </div>
+
+          <div class="product_subtabs" data-subtabs-for="line" hidden>
+            <button type="button" class="product_subtab is_active" data-subtab="first-care-activating">first care activating</button>
+            <button type="button" class="product_subtab" data-subtab="first-care-activating-perfecting" disabled aria-disabled="true">first care activating perfecting</button>
+            <button type="button" class="product_subtab" data-subtab="ginseng" disabled aria-disabled="true">ginseng</button>
+            <button type="button" class="product_subtab" data-subtab="ultimate-s" disabled aria-disabled="true">the Ultimate S</button>
+            <button type="button" class="product_subtab" data-subtab="essential-comfort" disabled aria-disabled="true">essential comfort</button>
+            <button type="button" class="product_subtab" data-subtab="timetreasure-honorstige" disabled aria-disabled="true">timetreasure honorstige</button>
+            <button type="button" class="product_subtab" data-subtab="others" disabled aria-disabled="true">others</button>
+          </div>
+
+          <div class="product_subtabs product_subtabs_concern" data-subtabs-for="concern" hidden>
+            <button type="button" class="product_subtab is_active" data-subtab="luxury-anti-aging">Luxury Anti-aging</button>
+            <button type="button" class="product_subtab" data-subtab="anti-aging" disabled aria-disabled="true">Anti-aging</button>
+            <button type="button" class="product_subtab" data-subtab="resilience-vitality" disabled aria-disabled="true">Resilience/Vitality</button>
+            <button type="button" class="product_subtab" data-subtab="lifting-wrinkle-care" disabled aria-disabled="true">Lifting/Wrinkle care</button>
+            <button type="button" class="product_subtab" data-subtab="moisturizing-nutrition" disabled aria-disabled="true">Moisturizing/Nutrition</button>
+            <button type="button" class="product_subtab" data-subtab="brightening-dark-spot" disabled aria-disabled="true">Brightening/Dark Spot</button>
+            <button type="button" class="product_subtab" data-subtab="soothing-pores-clarifying" disabled aria-disabled="true">Soothing/Skin Pores/Clarifying</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BEST SELLER GRID ===================== -->
+    <section class="product_grid_section" data-tab-panel="best" aria-label="Best seller products">
+      <div class="product_grid_track">
+       <div class="product_grid">
+
+        <article class="product_card product_card_1">
+          <div class="product_card_img">
+            <span class="product_line_ring product_line_ring_1" aria-hidden="true">
+              <img src="../assets/product/images/product-line-ring-1.svg" alt="">
+            </span>
+            <span class="product_line_ring product_line_ring_2" aria-hidden="true">
+              <img src="../assets/product/images/product-line-ring-2.svg" alt="">
+            </span>
+            <span class="product_card_photo">
+              <img src="../assets/product/images/p-water-ex.png" alt="Essential Revitalizing Water EX">
+            </span>
+          </div>
+          <div class="product_line_txt_wrap">
+            <div class="product_line_txt_default">
+              <p class="product_line_name">Essential Revitalizing<br>Water EX</p>
+            </div>
+            <div class="product_line_hover_tit">
+              <p class="product_line_hover_name">Essential Revitalizing<br>Water EX</p>
+              <a href="product_detail.html" class="product_line_more">View More</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product_card product_card_2">
+          <div class="product_card_img">
+            <span class="product_line_ring product_line_ring_1" aria-hidden="true">
+              <img src="../assets/product/images/product-line-ring-1.svg" alt="">
+            </span>
+            <span class="product_line_ring product_line_ring_2" aria-hidden="true">
+              <img src="../assets/product/images/product-line-ring-2.svg" alt="">
+            </span>
+            <span class="product_card_photo">
+              <img src="../assets/product/images/p-emulsion-ex.png" alt="Essential Revitalizing Emulsion EX">
+            </span>
+          </div>
+          <div class="product_line_txt_wrap">
+            <div class="product_line_txt_default">
+              <p class="product_line_name">Essential Revitalizing<br>Emulsion EX</p>
+            </div>
+            <div class="product_line_hover_tit">
+              <p class="product_line_hover_name">Essential Revitalizing<br>Emulsion EX</p>
+              <a href="product_detail.html" class="product_line_more">View More</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product_card product_card_3">
+          <div class="product_card_img">
+            <span class="product_line_ring product_line_ring_1" aria-hidden="true">
+              <img src="../assets/product/images/product-line-ring-1.svg" alt="">
+            </span>
+            <span class="product_line_ring product_line_ring_2" aria-hidden="true">
+              <img src="../assets/product/images/product-line-ring-2.svg" alt="">
+            </span>
+            <span class="product_card_photo">
+              <img src="../assets/product/images/p-cleansing-foam.png" alt="Gentle Cleansing Foam">
+            </span>
+          </div>
+          <div class="product_line_txt_wrap">
+            <div class="product_line_txt_default">
+              <p class="product_line_name">Gentle<br>Cleansing Foam</p>
+            </div>
+            <div class="product_line_hover_tit">
+              <p class="product_line_hover_name">Gentle<br>Cleansing Foam</p>
+              <a href="product_detail.html" class="product_line_more">View More</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product_card product_card_4">
+          <div class="product_card_img">
+            <span class="product_line_ring product_line_ring_1" aria-hidden="true">
+              <img src="../assets/product/images/product-line-ring-1.svg" alt="">
+            </span>
+            <span class="product_line_ring product_line_ring_2" aria-hidden="true">
+              <img src="../assets/product/images/product-line-ring-2.svg" alt="">
+            </span>
+            <span class="product_card_photo product_card_photo_cream">
+              <img src="../assets/product/images/p-ginseng-cream.png" alt="Concentrated Ginseng Rejuvenating Serum">
+            </span>
+          </div>
+          <div class="product_line_txt_wrap">
+            <div class="product_line_txt_default">
+              <p class="product_line_name">Concentrated Ginseng<br>Rejuvenating Serum</p>
+            </div>
+            <div class="product_line_hover_tit">
+              <p class="product_line_hover_name">Concentrated Ginseng<br>Rejuvenating Serum</p>
+              <a href="product_detail.html" class="product_line_more">View More</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product_card product_card_5">
+          <div class="product_card_img">
+            <span class="product_line_ring product_line_ring_1" aria-hidden="true">
+              <img src="../assets/product/images/product-line-ring-1.svg" alt="">
+            </span>
+            <span class="product_line_ring product_line_ring_2" aria-hidden="true">
+              <img src="../assets/product/images/product-line-ring-2.svg" alt="">
+            </span>
+            <span class="product_card_photo">
+              <img src="../assets/product/images/p-ginseng-serum.png" alt="Concentrated Ginseng Rejuvenating Serum">
+            </span>
+          </div>
+          <div class="product_line_txt_wrap">
+            <div class="product_line_txt_default">
+              <p class="product_line_name">Concentrated Ginseng<br>Rejuvenating Serum</p>
+            </div>
+            <div class="product_line_hover_tit">
+              <p class="product_line_hover_name">Concentrated Ginseng<br>Rejuvenating Serum</p>
+              <a href="product_detail.html" class="product_line_more">View More</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product_card product_card_6 product_line_item_main">
+          <div class="product_card_img">
+            <span class="product_line_ring product_line_ring_1" aria-hidden="true">
+              <img src="../assets/product/images/product-line-ring-1.svg" alt="">
+            </span>
+            <span class="product_line_ring product_line_ring_2" aria-hidden="true">
+              <img src="../assets/product/images/product-line-ring-2.svg" alt="">
+            </span>
+            <span class="product_line_photo product_line_photo_main_hover">
+              <img src="../assets/product/images/p-first-care-serum-vi.png" alt="">
+            </span>
+            <span class="product_line_photo product_line_photo_main_default">
+              <img src="../assets/product/images/p-first-care-serum-vi.png" alt="First Care Activating Serum VI">
+            </span>
+          </div>
+          <div class="product_line_txt_wrap">
+            <div class="product_line_txt_default">
+              <p class="product_line_name product_line_name_main">First Care Activating<br>Serum VI</p>
+            </div>
+            <div class="product_line_hover_tit">
+              <p class="product_line_hover_name">First Care Activating<br>Serum VI</p>
+              <a href="product_detail.html" class="product_line_more">View More</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product_card product_card_7">
+          <div class="product_card_img">
+            <span class="product_line_ring product_line_ring_1" aria-hidden="true">
+              <img src="../assets/product/images/product-line-ring-1.svg" alt="">
+            </span>
+            <span class="product_line_ring product_line_ring_2" aria-hidden="true">
+              <img src="../assets/product/images/product-line-ring-2.svg" alt="">
+            </span>
+            <span class="product_card_photo">
+              <img src="../assets/product/images/p-uv-sunscreen.png" alt="UV Daily Essential Sunscreen">
+            </span>
+          </div>
+          <div class="product_line_txt_wrap">
+            <div class="product_line_txt_default">
+              <p class="product_line_name">UV Daily Essential<br>Sunscreen</p>
+            </div>
+            <div class="product_line_hover_tit">
+              <p class="product_line_hover_name">UV Daily Essential<br>Sunscreen</p>
+              <a href="product_detail.html" class="product_line_more">View More</a>
+            </div>
+          </div>
+        </article>
+
+       </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRODUCT LINE GRID ===================== -->
+    <section class="product_line_section" data-tab-panel="line" aria-label="Products by line" hidden>
+
+      <div class="product_line_panel is_active" data-line-panel="first-care-activating">
+        <div class="product_line_row">
+
+          <article class="product_line_item">
+            <div class="product_line_item_img">
+              <span class="product_line_ring product_line_ring_1" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-1.svg" alt="">
+              </span>
+              <span class="product_line_ring product_line_ring_2" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-2.svg" alt="">
+              </span>
+              <span class="product_line_photo product_line_photo_mask">
+                <img src="../assets/product/images/p-first-care-mask.png" alt="First Care Activating Mask">
+              </span>
+            </div>
+            <div class="product_line_txt_wrap">
+              <div class="product_line_txt_default">
+                <p class="product_line_name">First Care<br>Activating Mask</p>
+              </div>
+              <div class="product_line_hover_tit">
+                <p class="product_line_hover_name">First Care<br>Activating Mask</p>
+                <a href="product_detail.html" class="product_line_more">View More</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product_line_item">
+            <div class="product_line_item_img">
+              <span class="product_line_ring product_line_ring_1" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-1.svg" alt="">
+              </span>
+              <span class="product_line_ring product_line_ring_2" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-2.svg" alt="">
+              </span>
+              <span class="product_line_photo product_line_photo_mist">
+                <img src="../assets/product/images/p-first-care-serum-mist.png" alt="First Care Activating Serum Mist">
+              </span>
+            </div>
+            <div class="product_line_txt_wrap">
+              <div class="product_line_txt_default">
+                <p class="product_line_name">First Care Activating<br>Serum Mist</p>
+              </div>
+              <div class="product_line_hover_tit">
+                <p class="product_line_hover_name">First Care Activating<br>Serum Mist</p>
+                <a href="product_detail.html" class="product_line_more">View More</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product_line_item product_line_item_main">
+            <div class="product_line_item_img">
+              <!-- hover-only: orbit rings + enlarged bottle -->
+              <span class="product_line_ring product_line_ring_1" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-1.svg" alt="">
+              </span>
+              <span class="product_line_ring product_line_ring_2" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-2.svg" alt="">
+              </span>
+              <span class="product_line_photo product_line_photo_main_hover">
+                <img src="../assets/product/images/p-first-care-serum-vi-line.png" alt="">
+              </span>
+              <!-- default: same small photo as the other line items -->
+              <span class="product_line_photo product_line_photo_main_default">
+                <img src="../assets/product/images/p-first-care-serum-vi-line.png" alt="First Care Activating Serum VI">
+              </span>
+            </div>
+            <div class="product_line_txt_wrap">
+              <div class="product_line_txt_default">
+                <p class="product_line_name product_line_name_main">First Care Activating<br>Serum VI</p>
+              </div>
+              <div class="product_line_hover_tit">
+                <p class="product_line_hover_name">First Care Activating<br>Serum VI</p>
+                <a href="product_detail.html" class="product_line_more">View More</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product_line_item">
+            <div class="product_line_item_img">
+              <span class="product_line_ring product_line_ring_1" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-1.svg" alt="">
+              </span>
+              <span class="product_line_ring product_line_ring_2" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-2.svg" alt="">
+              </span>
+              <span class="product_line_photo product_line_photo_eye">
+                <img src="../assets/product/images/p-first-care-eye-serum.png" alt="First Care Activating Eye Serum">
+              </span>
+            </div>
+            <div class="product_line_txt_wrap">
+              <div class="product_line_txt_default">
+                <p class="product_line_name">First Care Activating<br>Eye Serum</p>
+              </div>
+              <div class="product_line_hover_tit">
+                <p class="product_line_hover_name">First Care Activating<br>Eye Serum</p>
+                <a href="product_detail.html" class="product_line_more">View More</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product_line_item">
+            <div class="product_line_item_img">
+              <span class="product_line_ring product_line_ring_1" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-1.svg" alt="">
+              </span>
+              <span class="product_line_ring product_line_ring_2" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-2.svg" alt="">
+              </span>
+              <span class="product_line_photo product_line_photo_eye_refill">
+                <img src="../assets/product/images/p-first-care-eye-serum-refill.png" alt="First Care Activating Eye Serum Refill">
+              </span>
+            </div>
+            <div class="product_line_txt_wrap">
+              <div class="product_line_txt_default">
+                <p class="product_line_name">First Care Activating<br>Eye Serum Refill</p>
+              </div>
+              <div class="product_line_hover_tit">
+                <p class="product_line_hover_name">First Care Activating<br>Eye Serum Refill</p>
+                <a href="product_detail.html" class="product_line_more">View More</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================== PRODUCT TYPE GRID ===================== -->
+    <section class="product_type_section" data-tab-panel="type" aria-label="Products by type" hidden>
+
+      <div class="product_type_panel is_active" data-type-panel="cleansing">
+        <div class="product_type_row">
+
+          <article class="product_type_item">
+            <div class="product_type_item_img">
+              <span class="product_line_ring product_line_ring_1" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-1.svg" alt="">
+              </span>
+              <span class="product_line_ring product_line_ring_2" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-2.svg" alt="">
+              </span>
+              <span class="product_type_photo">
+                <img src="../assets/product/images/p-ginseng-cleansing-foam.png" alt="Concentrated Ginseng Rejuvenating Cleansing Foam">
+              </span>
+            </div>
+            <div class="product_line_txt_wrap">
+              <div class="product_line_txt_default">
+                <p class="product_line_name">Concentrated Ginseng<br>Rejuvenating Cleansing Foam</p>
+              </div>
+              <div class="product_line_hover_tit">
+                <p class="product_line_hover_name">Concentrated Ginseng<br>Rejuvenating Cleansing Foam</p>
+                <a href="product_detail.html" class="product_line_more">View More</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product_type_item">
+            <div class="product_type_item_img">
+              <span class="product_line_ring product_line_ring_1" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-1.svg" alt="">
+              </span>
+              <span class="product_line_ring product_line_ring_2" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-2.svg" alt="">
+              </span>
+              <span class="product_type_photo">
+                <img src="../assets/product/images/p-ultimate-s-cleansing-foam.png" alt="The Ultimate S Enriched Cleansing Foam">
+              </span>
+            </div>
+            <div class="product_line_txt_wrap">
+              <div class="product_line_txt_default">
+                <p class="product_line_name">The Ultimate S<br>Enriched Cleansing Foam</p>
+              </div>
+              <div class="product_line_hover_tit">
+                <p class="product_line_hover_name">The Ultimate S<br>Enriched Cleansing Foam</p>
+                <a href="product_detail.html" class="product_line_more">View More</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product_type_item">
+            <div class="product_type_item_img">
+              <span class="product_line_ring product_line_ring_1" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-1.svg" alt="">
+              </span>
+              <span class="product_line_ring product_line_ring_2" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-2.svg" alt="">
+              </span>
+              <span class="product_type_photo">
+                <img src="../assets/product/images/p-cleansing-foam.png" alt="Gentle Cleansing Foam">
+              </span>
+            </div>
+            <div class="product_line_txt_wrap">
+              <div class="product_line_txt_default">
+                <p class="product_line_name">Gentle<br>Cleansing Foam</p>
+              </div>
+              <div class="product_line_hover_tit">
+                <p class="product_line_hover_name">Gentle<br>Cleansing Foam</p>
+                <a href="product_detail.html" class="product_line_more">View More</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product_type_item">
+            <div class="product_type_item_img">
+              <span class="product_line_ring product_line_ring_1" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-1.svg" alt="">
+              </span>
+              <span class="product_line_ring product_line_ring_2" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-2.svg" alt="">
+              </span>
+              <span class="product_type_photo">
+                <img src="../assets/product/images/p-cleansing-oil-alt.png" alt="Gentle Cleansing Oil">
+              </span>
+            </div>
+            <div class="product_line_txt_wrap">
+              <div class="product_line_txt_default">
+                <p class="product_line_name">Gentle<br>Cleansing Oil</p>
+              </div>
+              <div class="product_line_hover_tit">
+                <p class="product_line_hover_name">Gentle<br>Cleansing Oil</p>
+                <a href="product_detail.html" class="product_line_more">View More</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product_type_item">
+            <div class="product_type_item_img">
+              <span class="product_line_ring product_line_ring_1" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-1.svg" alt="">
+              </span>
+              <span class="product_line_ring product_line_ring_2" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-2.svg" alt="">
+              </span>
+              <span class="product_type_photo product_type_photo_soap">
+                <img src="../assets/product/images/p-ginseng-facial-soap.png" alt="Signature Ginseng Facial Soap">
+              </span>
+            </div>
+            <div class="product_line_txt_wrap">
+              <div class="product_line_txt_default">
+                <p class="product_line_name product_type_name_dark">Signature Ginseng<br>Facial Soap</p>
+              </div>
+              <div class="product_line_hover_tit">
+                <p class="product_line_hover_name">Signature Ginseng<br>Facial Soap</p>
+                <a href="product_detail.html" class="product_line_more">View More</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================== SKIN CONCERN GRID ===================== -->
+    <section class="product_concern_section" data-tab-panel="concern" aria-label="Products by skin concern" hidden>
+
+      <div class="product_concern_panel is_active" data-concern-panel="luxury-anti-aging">
+        <div class="product_concern_row">
+
+          <article class="product_concern_item">
+            <div class="product_concern_item_img">
+              <span class="product_line_ring product_line_ring_1" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-1.svg" alt="">
+              </span>
+              <span class="product_line_ring product_line_ring_2" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-2.svg" alt="">
+              </span>
+              <span class="product_concern_photo product_concern_photo_ultimate_s">
+                <img src="../assets/product/images/p-ultimate-s-infusion.png" alt="The Ultimate S Infusion Treatment">
+              </span>
+            </div>
+            <div class="product_line_txt_wrap">
+              <div class="product_line_txt_default">
+                <p class="product_line_name">The Ultimate S<br>Infusion Treatment</p>
+              </div>
+              <div class="product_line_hover_tit">
+                <p class="product_line_hover_name">The Ultimate S<br>Infusion Treatment</p>
+                <a href="product_detail.html" class="product_line_more">View More</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product_concern_item">
+            <div class="product_concern_item_img">
+              <span class="product_line_ring product_line_ring_1" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-1.svg" alt="">
+              </span>
+              <span class="product_line_ring product_line_ring_2" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-2.svg" alt="">
+              </span>
+              <span class="product_concern_photo product_concern_photo_honorstige_cream">
+                <img src="../assets/product/images/p-honorstige-cream.png" alt="Timetreasure Honorstige Cream">
+              </span>
+            </div>
+            <div class="product_line_txt_wrap">
+              <div class="product_line_txt_default">
+                <p class="product_line_name">Timetreasure<br>Honorstige Cream</p>
+              </div>
+              <div class="product_line_hover_tit">
+                <p class="product_line_hover_name">Timetreasure<br>Honorstige Cream</p>
+                <a href="product_detail.html" class="product_line_more">View More</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product_concern_item">
+            <div class="product_concern_item_img">
+              <span class="product_line_ring product_line_ring_1" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-1.svg" alt="">
+              </span>
+              <span class="product_line_ring product_line_ring_2" aria-hidden="true">
+                <img src="../assets/product/images/product-line-ring-2.svg" alt="">
+              </span>
+              <span class="product_concern_photo product_concern_photo_honorstige_serum">
+                <img src="../assets/product/images/p-honorstige-serum.png" alt="Timetreasure Honorstige Serum">
+              </span>
+            </div>
+            <div class="product_line_txt_wrap">
+              <div class="product_line_txt_default">
+                <p class="product_line_name">Timetreasure<br>Honorstige Serum</p>
+              </div>
+              <div class="product_line_hover_tit">
+                <p class="product_line_hover_name">Timetreasure<br>Honorstige Serum</p>
+                <a href="product_detail.html" class="product_line_more">View More</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  </div>
+
+  <footer id="footer" data-component="footer"></footer>
+
+</body>
+</html>
